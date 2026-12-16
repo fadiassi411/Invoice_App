@@ -37,10 +37,8 @@ public partial class MainWindow : Window
         Dispatcher.BeginInvoke(() =>
         {
             if (e.Column.Header?.ToString() == "Price" && e.Row.Item is InvoiceItem item)
-            {
                 item.UnitPrice = Math.Round(item.UnitPrice, 2, MidpointRounding.AwayFromZero);
-                if (sender is DataGrid grid) grid.Items.Refresh();
-            }
+
             if (DataContext is MainViewModel viewModel)
                 viewModel.RecalculateInvoiceProfit();
         });

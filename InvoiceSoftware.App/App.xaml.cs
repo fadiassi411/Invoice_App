@@ -19,6 +19,13 @@ public partial class App : Application
     {
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
+        DispatcherUnhandledException += (_, ex) =>
+        {
+            MessageBox.Show($"An unexpected error occurred:\n\n{ex.Exception.Message}",
+                "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            ex.Handled = true;
+        };
+
         var services = new ServiceCollection();
         services.AddLogging(builder => builder.AddDebug());
         services.AddDbContext<InvoiceDbContext>(options => options.UseSqlite(DatabasePaths.ConnectionString));
